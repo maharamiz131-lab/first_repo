@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Maison Lumiere Fleur de Minuit perfume">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#1f143a"/>
+    <stop offset="100%" stop-color="#07040f"/>
+  </linearGradient>
+  <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.5"/>
+  </radialGradient>
+</defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0%" stop-color="#c5adff" stop-opacity="0.5"/>
+  <stop offset="100%" stop-color="#c5adff" stop-opacity="0"/>
+</radialGradient>
+<ellipse cx="400" cy="600" rx="430" ry="430" fill="url(#glow)"/>
+<radialGradient id="f-glassglow" cx="0.5" cy="0.4" r="0.7">
+  <stop offset="0%" stop-color="#8f6fd0" stop-opacity="1"/>
+  <stop offset="70%" stop-color="#8f6fd0" stop-opacity="0.92"/>
+  <stop offset="100%" stop-color="#3a2470" stop-opacity="1"/>
+</radialGradient>
+<linearGradient id="f-glass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#8f6fd0"/>
+  <stop offset="100%" stop-color="#3a2470"/>
+</linearGradient>
+<linearGradient id="f-cap" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#e9c689"/>
+  <stop offset="45%" stop-color="#caa15c"/>
+  <stop offset="100%" stop-color="#8f6b32"/>
+</linearGradient>
+<linearGradient id="f-label" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#f6edd9"/>
+  <stop offset="100%" stop-color="#e7d9bc"/>
+</linearGradient>
+<linearGradient id="f-neck" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#8370b8"/>
+  <stop offset="100%" stop-color="#2e1f56"/>
+</linearGradient>
+
+<g>
+  <ellipse cx="400" cy="826" rx="190" ry="22" fill="#000000" opacity="0.38"/>
+
+  <!-- bottle body -->
+  <rect x="290" y="428" width="220" height="372" rx="44" fill="url(#f-glass)"/>
+
+  <!-- shoulders -->
+  <path d="M352,398 L448,398 C452,404 456,410 458,414 C476,416 492,424 500,434 L300,434 C308,424 324,416 342,414 C344,410 348,404 352,398 Z" fill="url(#f-glass)"/>
+
+  <!-- neck (glass, slightly translucent) -->
+  <rect x="348" y="330" width="104" height="74" rx="8" fill="url(#f-neck)"/>
+
+  <!-- gold cap -->
+  <rect x="330" y="266" width="140" height="60" rx="16" fill="url(#f-cap)"/>
+  <rect x="330" y="288" width="140" height="8" fill="#000000" opacity="0.18"/>
+  <rect x="352" y="306" width="96" height="3" rx="1.5" fill="#f2ddb0" opacity="0.5"/>
+
+  <!-- left glossy highlight -->
+  <rect x="306" y="446" width="42" height="336" rx="21" fill="#ffffff" opacity="0.14"/>
+  <rect x="318" y="470" width="16" height="290" rx="8" fill="#ffffff" opacity="0.12"/>
+
+  <!-- right soft shade -->
+  <rect x="470" y="452" width="26" height="320" rx="13" fill="#000000" opacity="0.10"/>
+
+  <!-- label -->
+  <rect x="332" y="532" width="136" height="176" rx="7" fill="url(#f-label)"/>
+  <rect x="346" y="546" width="108" height="148" rx="4" fill="none" stroke="#b18a52" stroke-width="1.5" opacity="0.85"/>
+  <circle cx="400" cy="620" r="24" fill="none" stroke="#b18a52" stroke-width="2" opacity="0.9"/>
+  <circle cx="400" cy="620" r="4" fill="#b18a52"/>
+  <rect x="366" y="668" width="68" height="2" rx="1" fill="#b18a52" opacity="0.6"/>
+
+  <!-- decorative engraved ring on bottle -->
+  <rect x="300" y="418" width="200" height="6" rx="3" fill="#ffffff" opacity="0.12"/>
+</g>
+
+<path d="M310,236 C280,206 280,176 310,146" fill="none" stroke="#c9bff0" stroke-width="3" opacity="0.28"/>
+<path d="M490,236 C520,206 520,176 490,146" fill="none" stroke="#c9bff0" stroke-width="3" opacity="0.22"/>
+<path d="M400,222 C400,196 400,178 400,158" fill="none" stroke="#c9bff0" stroke-width="2" opacity="0.18"/>
+<ellipse cx="400" cy="330" rx="196" ry="42" fill="none" stroke="#c9bff0" stroke-width="2" opacity="0.14"/>
+<ellipse cx="400" cy="330" rx="238" ry="56" fill="none" stroke="#c9bff0" stroke-width="1.5" opacity="0.08"/>
+<circle cx="225" cy="235" r="5" fill="#c9bff0" opacity="0.5"/>
+<circle cx="618" cy="315" r="4" fill="#c9bff0" opacity="0.5"/>
+<circle cx="655" cy="540" r="4" fill="#c9bff0" opacity="0.5"/>
+<circle cx="185" cy="545" r="3" fill="#c9bff0" opacity="0.5"/>
+<circle cx="320" cy="140" r="4" fill="#c9bff0" opacity="0.5"/>
+<circle cx="505" cy="170" r="3" fill="#c9bff0" opacity="0.5"/>
+<circle cx="150" cy="340" r="3" fill="#c9bff0" opacity="0.5"/>
+<circle cx="400" cy="620" r="4" fill="#f4ead2" opacity="0.9"/>
+<rect width="800" height="1000" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,125 @@
+/* =====================================================================
+   MAISON LUMIÈRE — responsive styles
+   ---------------------------------------------------------------------
+   The main stylesheet (style.css) is the phone layout. This file adds
+   progressively richer layouts as the screen grows wider. You can think
+   of these breakpoints as "upgrade points":
+     - 600px  : small tablets & large phones
+     - 900px  : tablets & small laptops
+     - 1200px : desktop
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   ≥ 600px — two-column product grids, wider forms
+   --------------------------------------------------------------------- */
+@media (min-width: 600px) {
+  .grid-products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-notes,
+  .grid-testimonials,
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-collections {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .newsletter__form {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .newsletter__form .btn {
+    flex: none;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   ≥ 900px — show the desktop navigation, add side-by-side layouts
+   --------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .nav {
+    display: flex;
+  }
+  .nav-toggle {
+    display: none;
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .grid-products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid-collections {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .grid-notes,
+  .grid-testimonials,
+  .values-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split--reverse .split__media {
+    order: 2;
+  }
+
+  .featured__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: var(--space-8);
+  }
+  .footer__bottom {
+    flex-direction: row;
+  }
+
+  /* Shop toolbar sits on one line */
+  .shop-toolbar {
+    flex-wrap: nowrap;
+  }
+
+  .product {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .product__gallery {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .contact-cards {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   ≥ 1200px — generously spaced large-screen layout
+   --------------------------------------------------------------------- */
+@media (min-width: 1200px) {
+  :root {
+    --header-h: 5rem;
+  }
+
+  .hero__content {
+    padding-left: 2rem;
+  }
+
+  .grid-products--wide {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

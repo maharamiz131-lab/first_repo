@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact the Maison | Maison Lumière</title>
+  <meta name="description" content="Write to Maison Lumière — perfume advice, order questions, gift wrapping and atelier visits. Our perfumer's assistant replies within one day.">
+  <meta name="theme-color" content="#171410">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact the Maison | Maison Lumière">
+  <meta property="og:description" content="Perfume advice, order questions and atelier visits — replies within one day.">
+  <meta property="og:image" content="images/hero.svg">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="page-inner">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="siteHeader">
+    <div class="container header__in">
+      <a class="logo" href="index.html" aria-label="Maison Lumière — home">
+        <span class="logo__name">Maison Lumière</span>
+        <span class="logo__tag">Haute Parfumerie</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__link" href="shop.html">Shop</a>
+        <a class="nav__link" href="index.html#collections">Collections</a>
+        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchOpen" type="button" aria-label="Search the collection" aria-haspopup="dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartOpen" type="button" aria-label="Open your cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13H4.5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          <span class="cart-badge" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE MENU ================= -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <div class="mobile-nav__top">
+      <span class="logo__name">Maison Lumière</span>
+      <button class="icon-btn" id="mobileNavClose" type="button" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="mobile-nav__links">
+      <a class="mobile-nav__link" href="shop.html">Shop</a>
+      <a class="mobile-nav__link" href="index.html#collections">Collections</a>
+      <a class="mobile-nav__link" href="about.html">About</a>
+      <a class="mobile-nav__link" href="contact.html">Contact</a>
+    </div>
+    <div class="mobile-nav__search">
+      <label class="sr-only" for="mobileSearchInput">Search the collection</label>
+      <input class="field" type="search" id="mobileSearchInput" placeholder="Search the collection…" autocomplete="off">
+    </div>
+  </nav>
+
+  <!-- ================= SEARCH OVERLAY ================= -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search the collection">
+    <div class="container">
+      <div class="search-overlay__head">
+        <span class="eyebrow eyebrow--on-dark">Search the collection</span>
+        <button class="icon-btn" id="searchClose" type="button" aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="search-overlay__input-row">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="Search by name, note or collection…" autocomplete="off">
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ================= CART ================= -->
+  <div class="overlay" id="cartOverlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Your cart">
+    <div class="cart-drawer__head">
+      <h2>Your Cart</h2>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Close your cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems"></div>
+    <div class="cart-drawer__empty" id="cartEmpty" hidden>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13H4.5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+      <p>Your cart is empty.</p>
+      <a class="btn btn--outline" href="shop.html">Browse the Collection</a>
+    </div>
+    <div class="cart-drawer__foot" id="cartFoot" hidden>
+      <div class="cart-drawer__total">
+        <span>Subtotal</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn" type="button">Checkout</button>
+      <p class="cart-drawer__note">Complimentary shipping &amp; gift wrapping — calculated at checkout.</p>
+    </div>
+  </aside>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <!-- ================= MAIN ================= -->
+  <main id="main">
+
+    <section class="page-hero" aria-labelledby="contact-heading">
+      <img class="page-hero__bg" src="images/collection-unisex.svg" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--on-dark" data-reveal>Correspondence</span>
+        <h1 id="contact-heading" data-reveal>Contact the Maison</h1>
+        <p data-reveal>Perfume advice, order questions or a visit to the atelier — a perfumer's assistant replies within one day.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-details-heading">
+      <div class="container contact-grid">
+        <h2 class="sr-only" id="contact-details-heading">Contact details and form</h2>
+
+        <!-- ---------- Contact information ---------- -->
+        <div class="contact-cards">
+          <div class="contact-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <div>
+              <h3>Write to us</h3>
+              <p>hello@maisonlumiere.example<br>Replies within one working day</p>
+            </div>
+          </div>
+
+          <div class="contact-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            <div>
+              <h3>Call the atelier</h3>
+              <p>+33 1 42 00 00 00<br>Tuesday – Saturday, 10h to 18h (Paris time)</p>
+            </div>
+          </div>
+
+          <div class="contact-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+              <h3>The atelier</h3>
+              <p>12 rue de Verneuil<br>75007 Paris, France</p>
+            </div>
+          </div>
+
+          <div class="contact-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div>
+              <h3>Visit us</h3>
+              <p>Private scent consultations can be reserved by email.<br>Visits last 45 minutes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- Form ---------- -->
+        <div class="contact-form" data-reveal>
+          <h2 style="font-size:1.7rem">Send a message</h2>
+          <p style="color:var(--color-ink-soft);font-size:0.95rem;margin-top:-0.25rem">
+            We read every letter. This form currently just shows a success
+            message — connect a form service (see the README) to receive mail.
+          </p>
+
+          <form id="contactForm" novalidate style="margin-top:1.5rem">
+            <div class="form-group">
+              <label for="contactName">Name</label>
+              <input class="field" type="text" id="contactName" name="name" autocomplete="name" data-validate>
+              <p class="form-error" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input class="field" type="email" id="contactEmail" name="email" autocomplete="email" data-validate>
+              <p class="form-error" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <select class="field select" id="contactSubject" name="subject" data-validate>
+                <option value="">Choose a subject…</option>
+                <option>Perfume advice</option>
+                <option>Order &amp; shipping</option>
+                <option>Gift wrapping</option>
+                <option>Atelier visit</option>
+                <option>Something else</option>
+              </select>
+              <p class="form-error" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea class="field" id="contactMessage" name="message" rows="5" data-validate></textarea>
+              <p class="form-error" role="alert"></p>
+            </div>
+
+            <button class="btn btn--primary btn--full" type="submit">Send Message</button>
+          </form>
+
+          <div class="form-success" id="contactSuccess" hidden>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5 5.5-6"/></svg>
+            <h3 style="margin-bottom:0.25rem">Merci — message received</h3>
+            <p style="margin-bottom:0">We will reply within one working day.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">
+          <span class="logo__name">Maison Lumière</span>
+          <span class="logo__tag">Haute Parfumerie</span>
+        </a>
+        <p>Rare eaux de parfum, composed and bottled by hand in small editions.</p>
+        <div class="footer__social">
+          <a class="icon-btn" href="#main" aria-label="Maison Lumière on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="icon-btn" href="#main" aria-label="Maison Lumière on Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 21l3-8M9.5 13.5c0-2.5 1.2-4.5 3.3-4.5 1.8 0 2.9 1.2 2.9 3 0 2.4-1.5 4.5-3.6 4.5s-2.8-1.3-2.8-3"/></svg>
+          </a>
+          <a class="icon-btn" href="#main" aria-label="Maison Lumière on Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+        <ul class="footer__links">
+          <li><a href="shop.html?filter=best">Best Sellers</a></li>
+          <li><a href="shop.html?filter=women">For Her</a></li>
+          <li><a href="shop.html?filter=men">For Him</a></li>
+          <li><a href="shop.html?filter=unisex">Unisex</a></li>
+          <li><a href="shop.html?filter=newest">New Arrivals</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Maison</h4>
+        <ul class="footer__links">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="about.html#values">Craftsmanship</a></li>
+          <li><a href="index.html#collections">Collections</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Client Care</h4>
+        <ul class="footer__links">
+          <li><a href="contact.html">Shipping &amp; Returns</a></li>
+          <li><a href="contact.html">Gift Wrapping</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;width:100%">
+        <p style="margin:0">&copy; 2026 Maison Lumière. All rights reserved.</p>
+        <ul class="footer__bottom-links">
+          <li><a href="contact.html">Privacy</a></li>
+          <li><a href="contact.html">Terms</a></li>
+          <li><a href="contact.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/ui.js" defer></script>
+</body>
+</html>

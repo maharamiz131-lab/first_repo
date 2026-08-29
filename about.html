@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Story | Maison Lumière</title>
+  <meta name="description" content="The story of Maison Lumière — a small Paris perfumery composing rare eaux de parfum in small batches from oud, rose, amber and sandalwood.">
+  <meta name="theme-color" content="#171410">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Our Story | Maison Lumière">
+  <meta property="og:description" content="A small Paris perfumery composing rare eaux de parfum in small batches.">
+  <meta property="og:image" content="images/about.svg">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="page-inner">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="siteHeader">
+    <div class="container header__in">
+      <a class="logo" href="index.html" aria-label="Maison Lumière — home">
+        <span class="logo__name">Maison Lumière</span>
+        <span class="logo__tag">Haute Parfumerie</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__link" href="shop.html">Shop</a>
+        <a class="nav__link" href="index.html#collections">Collections</a>
+        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchOpen" type="button" aria-label="Search the collection" aria-haspopup="dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartOpen" type="button" aria-label="Open your cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13H4.5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          <span class="cart-badge" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE MENU ================= -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <div class="mobile-nav__top">
+      <span class="logo__name">Maison Lumière</span>
+      <button class="icon-btn" id="mobileNavClose" type="button" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="mobile-nav__links">
+      <a class="mobile-nav__link" href="shop.html">Shop</a>
+      <a class="mobile-nav__link" href="index.html#collections">Collections</a>
+      <a class="mobile-nav__link" href="about.html">About</a>
+      <a class="mobile-nav__link" href="contact.html">Contact</a>
+    </div>
+    <div class="mobile-nav__search">
+      <label class="sr-only" for="mobileSearchInput">Search the collection</label>
+      <input class="field" type="search" id="mobileSearchInput" placeholder="Search the collection…" autocomplete="off">
+    </div>
+  </nav>
+
+  <!-- ================= SEARCH OVERLAY ================= -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search the collection">
+    <div class="container">
+      <div class="search-overlay__head">
+        <span class="eyebrow eyebrow--on-dark">Search the collection</span>
+        <button class="icon-btn" id="searchClose" type="button" aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="search-overlay__input-row">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="Search by name, note or collection…" autocomplete="off">
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ================= CART ================= -->
+  <div class="overlay" id="cartOverlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Your cart">
+    <div class="cart-drawer__head">
+      <h2>Your Cart</h2>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Close your cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems"></div>
+    <div class="cart-drawer__empty" id="cartEmpty" hidden>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13H4.5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+      <p>Your cart is empty.</p>
+      <a class="btn btn--outline" href="shop.html">Browse the Collection</a>
+    </div>
+    <div class="cart-drawer__foot" id="cartFoot" hidden>
+      <div class="cart-drawer__total">
+        <span>Subtotal</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn" type="button">Checkout</button>
+      <p class="cart-drawer__note">Complimentary shipping &amp; gift wrapping — calculated at checkout.</p>
+    </div>
+  </aside>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <!-- ================= MAIN ================= -->
+  <main id="main">
+
+    <section class="page-hero" aria-labelledby="story-heading">
+      <img class="page-hero__bg" src="images/about.svg" alt="" width="1600" height="900" fetchpriority="high">
+      <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--on-dark" data-reveal>Est. 2018 · Paris</span>
+        <h1 id="story-heading" data-reveal>Our Story</h1>
+        <p data-reveal>The Maison began with a conviction: a great perfume should feel like a place you have always known.</p>
+      </div>
+    </section>
+
+    <!-- ---------- The beginning ---------- -->
+    <section class="section" aria-label="How Maison Lumière began">
+      <div class="container split">
+        <div class="split__media" data-reveal>
+          <img src="images/collection-icons.svg" alt="A flacon of the Maison's gold signature fragrance in candlelight" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="split__content" data-reveal>
+          <span class="eyebrow">A small atelier</span>
+          <h2>Paris, rue de Verneuil</h2>
+          <p>Behind a blue door on rue de Verneuil, our perfumer Élise Moreau began composing when she was nineteen — three essences at a time, over nine months of work. She believed the finest perfumes are not invented; they are remembered.</p>
+          <p>Today the same three rules govern the Maison. Nothing is rushed. Nothing is diluted for profit. And nothing leaves the atelier until it has been worn for a full week, nose to skin.</p>
+          <ul class="split__features">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><strong>Slow maturation</strong>Each composition rests for weeks before bottling, so the notes settle into balance.</div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-13 6.2M20 3v5h-5"/></svg>
+              <div><strong>Hand-numbered editions</strong>Limited runs of a few hundred bottles, sealed, dated and signed.</div>
+            </li>
+          </ul>
+          <a class="btn btn--primary" href="shop.html">Discover the Scents</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Values ---------- -->
+    <section class="section section--alt" id="values" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">What we believe</span>
+          <h2 id="values-heading">Craftsmanship &amp; care</h2>
+          <p>Three principles guide every decision, from the fields we source from to the wax on the seal.</p>
+        </div>
+        <div class="values-grid">
+          <article class="value-card" data-reveal>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8c3 0 3 1 7 1s4-1 7-1M5 16c3 0 3 1 7 1s4-1 7-1"/></svg>
+            <h3>Composed by hand</h3>
+            <p>Every blend is built drop by drop on the perfumer's organ — never by machine, never mass-diluted. Concentrations run high, so a little lasts far longer.</p>
+          </article>
+          <article class="value-card" data-reveal>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 5.2 5.6.7-4.2 4 1.1 5.5L12 14.5l-4.9 2.9 1.1-5.5-4.2-4 5.6-.7L12 2z"/></svg>
+            <h3>Rare, honest ingredients</h3>
+            <p>Oud from Laos, Grasse rose, Mysore sandalwood — sourced directly from growers we visit. If an essential oil is not exceptional, we do not use it.</p>
+          </article>
+          <article class="value-card" data-reveal>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21l-7-4V9l7-4 7 4v8l-7 4z"/><path d="M12 21v-9M5 9l7 3 7-3"/></svg>
+            <h3>Bottled to be kept</h3>
+            <p>Glass from a family workshop in Tuscany, caps of brushed brass, boxes designed to be kept. Beautiful objects last; disposable ones do not.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Quote ---------- -->
+    <section class="quote-band" aria-label="A note from the perfumer">
+      <div class="container">
+        <blockquote data-reveal>“A perfume is not finished when it smells beautiful. It is finished when it reminds someone — without warning — of a moment they had forgotten.”</blockquote>
+        <cite data-reveal>— Élise Moreau, Perfumer &amp; Founder</cite>
+      </div>
+    </section>
+
+    <!-- ---------- Closing CTA ---------- -->
+    <section class="section" aria-label="Visit the shop">
+      <div class="container" style="text-align:center;max-width:42rem">
+        <span class="eyebrow" data-reveal>A first scent</span>
+        <h2 style="margin:0.75rem 0 1rem" data-reveal>Begin with the Collection</h2>
+        <p style="color:var(--color-ink-soft)" data-reveal>Every order is gift-wrapped by hand, with a note in your words if you like.</p>
+        <a class="btn btn--primary btn--lg" href="shop.html" data-reveal>Visit the Shop</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">
+          <span class="logo__name">Maison Lumière</span>
+          <span class="logo__tag">Haute Parfumerie</span>
+        </a>
+        <p>Rare eaux de parfum, composed and bottled by hand in small editions.</p>
+        <div class="footer__social">
+          <a class="icon-btn" href="#main" aria-label="Maison Lumière on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="icon-btn" href="#main" aria-label="Maison Lumière on Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 21l3-8M9.5 13.5c0-2.5 1.2-4.5 3.3-4.5 1.8 0 2.9 1.2 2.9 3 0 2.4-1.5 4.5-3.6 4.5s-2.8-1.3-2.8-3"/></svg>
+          </a>
+          <a class="icon-btn" href="#main" aria-label="Maison Lumière on Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+        <ul class="footer__links">
+          <li><a href="shop.html?filter=best">Best Sellers</a></li>
+          <li><a href="shop.html?filter=women">For Her</a></li>
+          <li><a href="shop.html?filter=men">For Him</a></li>
+          <li><a href="shop.html?filter=unisex">Unisex</a></li>
+          <li><a href="shop.html?filter=newest">New Arrivals</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Maison</h4>
+        <ul class="footer__links">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="about.html#values">Craftsmanship</a></li>
+          <li><a href="index.html#collections">Collections</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Client Care</h4>
+        <ul class="footer__links">
+          <li><a href="contact.html">Shipping &amp; Returns</a></li>
+          <li><a href="contact.html">Gift Wrapping</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+          <li><a href="contact.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;width:100%">
+        <p style="margin:0">&copy; 2026 Maison Lumière. All rights reserved.</p>
+        <ul class="footer__bottom-links">
+          <li><a href="contact.html">Privacy</a></li>
+          <li><a href="contact.html">Terms</a></li>
+          <li><a href="contact.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/ui.js" defer></script>
+</body>
+</html>
